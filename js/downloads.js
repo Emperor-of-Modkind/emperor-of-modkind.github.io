@@ -257,7 +257,11 @@ function createAssetCard(asset) {
   link.className = asset.recommended ? "btn btn-primary" : "btn btn-secondary";
   link.href = asset.url;
   link.rel = "noopener noreferrer";
-  link.textContent = "Download";
+
+  const icon = document.createElement("i");
+  icon.className = "fa-solid fa-download";
+  icon.setAttribute("aria-hidden", "true");
+  link.append(icon, document.createTextNode(" Download"));
 
   card.append(info, link);
   return card;
@@ -297,7 +301,7 @@ function renderMobileAssets(container, instructionsEl, assets) {
     badge.textContent = "Coming Soon";
 
     const title = document.createElement("h2");
-    title.textContent = "Mobile App — Coming Soon";
+    title.textContent = "Mobile App (Coming Soon)";
 
     const desc = document.createElement("p");
     desc.textContent =
@@ -375,14 +379,17 @@ function setupPlatformTabs() {
   selectPlatform(detectInitialPlatform());
 }
 
-async function initDownloads() {
+export async function initDownloads() {
+  const versionEl = document.querySelector("[data-release-version]");
+  const windowsList = document.querySelector('[data-asset-list="windows"]');
+  if (!windowsList || windowsList.dataset.initialized === "1") return;
+  windowsList.dataset.initialized = "1";
+
   setupPlatformTabs();
 
-  const versionEl = document.querySelector("[data-release-version]");
   const dateEl = document.querySelector("[data-release-date]");
   const notesLink = document.querySelector("[data-release-notes-link]");
   const checksumLink = document.querySelector("[data-checksums-link]");
-  const windowsList = document.querySelector('[data-asset-list="windows"]');
   const linuxList = document.querySelector('[data-asset-list="linux"]');
   const mobileList = document.querySelector('[data-asset-list="mobile"]');
   const mobileInstructions = document.querySelector("[data-mobile-instructions]");

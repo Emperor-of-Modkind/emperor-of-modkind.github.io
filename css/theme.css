@@ -1,5 +1,13 @@
 /* Emperor Mod Manager — Shared Theme Tokens (synced with emperor-mod-manager/src/App.css) */
 
+@font-face {
+  font-family: "Canterbury";
+  src: url("../assets/fonts/Canterbury.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   color-scheme: light;
   --bg: #e8dfd2;
@@ -43,11 +51,34 @@
   --sidebar-active: color-mix(in srgb, var(--accent) 18%, transparent);
   --code-bg: #221f1b;
   --code-ink: #f3ebe0;
-  --font-sans: "DM Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --panel-glass: color-mix(in srgb, var(--panel) 52%, transparent);
+  --panel-glass-border: color-mix(in srgb, var(--panel) 72%, var(--line));
+  --sidebar-glass: color-mix(in srgb, var(--sidebar-bg) 56%, transparent);
+  --kingdom-sky-top: #f4ede3;
+  --kingdom-sky-mid: #ebe2d5;
+  --kingdom-sky-bot: #dfd3c2;
+  --kingdom-celestial: #fffaf2;
+  --kingdom-celestial-glow: rgba(255, 250, 240, 0.6);
+  --kingdom-stars-opacity: 0;
+  --kingdom-far-mtn: #d6c8b5;
+  --kingdom-far-mtn-ridge: #e2d6c6;
+  --kingdom-citadel: #c5b59f;
+  --kingdom-beacon: #0f6a5c;
+  --kingdom-beacon-glow: rgba(15, 106, 92, 0.28);
+  --kingdom-castle: #b09f89;
+  --kingdom-castle-accent: #9d8c75;
+  --kingdom-foothills: #8c7c68;
+  --kingdom-foreground: #665a4c;
+  --kingdom-closeup: #4a4035;
+  --kingdom-mist: rgba(232, 223, 210, 0.42);
+  --font-brand: "Canterbury", Georgia, "Times New Roman", serif;
+  --font-display: "Cinzel Decorative", Georgia, "Times New Roman", serif;
+  --font-subheading: "Julius Sans One", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans: "Montserrat", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: ui-monospace, "JetBrains Mono", "Cascadia Code", Menlo, Consolas, monospace;
 
   font-family: var(--font-sans);
-  line-height: 1.45;
+  line-height: 1.5;
   font-weight: 450;
   color: var(--ink);
   background: var(--bg);
@@ -88,4 +119,24 @@
   --sidebar-active: rgba(255, 255, 255, 0.12);
   --code-bg: #111513;
   --code-ink: #e8dfd2;
+  --panel-glass: color-mix(in srgb, var(--panel) 46%, transparent);
+  --panel-glass-border: color-mix(in srgb, var(--ink) 14%, transparent);
+  --sidebar-glass: color-mix(in srgb, var(--sidebar-bg) 52%, transparent);
+  --kingdom-sky-top: #0d1210;
+  --kingdom-sky-mid: #141c19;
+  --kingdom-sky-bot: #1d2a25;
+  --kingdom-celestial: #e8f1ec;
+  --kingdom-celestial-glow: rgba(71, 191, 169, 0.18);
+  --kingdom-stars-opacity: 0.6;
+  --kingdom-far-mtn: #1e2c27;
+  --kingdom-far-mtn-ridge: #273933;
+  --kingdom-citadel: #172420;
+  --kingdom-beacon: #47bfa9;
+  --kingdom-beacon-glow: rgba(71, 191, 169, 0.36);
+  --kingdom-castle: #121d1a;
+  --kingdom-castle-accent: #1b2b26;
+  --kingdom-foothills: #0d1613;
+  --kingdom-foreground: #080e0c;
+  --kingdom-closeup: #040806;
+  --kingdom-mist: rgba(26, 38, 34, 0.45);
 }

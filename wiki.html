@@ -9,11 +9,18 @@
       content="Emperor Mod Manager documentation: setup, Nexus and mod.io API keys, Download Assist, collections, P2P friend sharing, data paths, and FAQ."
     />
     <link rel="icon" type="image/png" href="./assets/favicon.png" />
+    <link rel="preload" href="./assets/fonts/Canterbury.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Julius+Sans+One&family=Montserrat:ital,wght@0,400..700;1,400..700&display=swap"
       rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
     />
     <script>
       (() => {
@@ -31,7 +38,7 @@
     <header class="titlebar">
       <div class="titlebar-inner">
         <a class="brand" href="./index.html">
-          <img class="brand-logo" src="./assets/app-logo.png" alt="" width="32" height="32" />
+          <img class="brand-logo" src="./assets/app-logo.svg" alt="" width="32" height="32" />
           <span>Emperor Mod Manager</span>
         </a>
 
@@ -44,24 +51,38 @@
 
         <div class="titlebar-actions">
           <a
-            class="icon-btn"
+            class="icon-btn icon-only"
             href="https://github.com/Emperor-of-Modkind/emperor-mod-manager"
             target="_blank"
             rel="noopener noreferrer"
+            aria-label="GitHub repository"
+            title="GitHub repository"
           >
-            GitHub
+            <i class="fa-brands fa-github" aria-hidden="true"></i>
           </a>
-          <button type="button" class="icon-btn" data-theme-toggle aria-pressed="false" aria-label="Toggle theme">
-            Dark
+          <button
+            type="button"
+            class="theme-switch"
+            data-theme-toggle
+            aria-pressed="false"
+            aria-label="Switch to dark theme"
+          >
+            <span class="theme-switch-thumb" aria-hidden="true"></span>
+            <span class="theme-switch-icon is-light" aria-hidden="true">
+              <i class="fa-regular fa-sun"></i>
+            </span>
+            <span class="theme-switch-icon is-dark" aria-hidden="true">
+              <i class="fa-regular fa-moon"></i>
+            </span>
           </button>
           <button
             type="button"
-            class="icon-btn menu-toggle"
+            class="icon-btn icon-only menu-toggle"
             data-menu-toggle
             aria-expanded="false"
             aria-label="Toggle navigation menu"
           >
-            Menu
+            <i class="fa-solid fa-bars" aria-hidden="true"></i>
           </button>
         </div>
       </div>
@@ -154,6 +175,33 @@
                 Click any detected game in your <strong>Library</strong> to check its deploy settings and start browsing
                 mods from Nexus, Thunderstore, and mod.io.
               </p>
+
+              <figure class="app-figure">
+                <button
+                  type="button"
+                  class="app-frame-trigger"
+                  data-lightbox-src="./assets/screenshots/hero-overview.webp"
+                  data-lightbox-alt="Emperor Mod Manager Library view showing managed and unmanaged games alongside detected Steam and Heroic launcher libraries."
+                  data-lightbox-caption="Library view — click any managed or detected game to open its mod list and deploy settings, or use Scan games in the top right."
+                  aria-label="Inspect full-size screenshot: Library view"
+                >
+                  <img
+                    src="./assets/screenshots/hero-overview.webp"
+                    alt="Emperor Mod Manager Library view showing managed and unmanaged games alongside detected Steam and Heroic launcher libraries."
+                    width="2497"
+                    height="1341"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <span class="app-frame-zoom" aria-hidden="true">
+                    <i class="fa-solid fa-up-right-and-down-left-from-center"></i>
+                    Expand
+                  </span>
+                </button>
+                <figcaption class="app-caption">
+                  The <strong>Library</strong> view groups managed games, unmanaged installs, and connected launcher libraries (Steam, Heroic, and more).
+                </figcaption>
+              </figure>
             </section>
 
             <!-- 2. Download Assist -->
@@ -181,6 +229,34 @@
                   <code>.rar</code>, single mod file, or extracted folder.
                 </li>
               </ol>
+
+              <figure class="app-figure">
+                <button
+                  type="button"
+                  class="app-frame-trigger"
+                  data-lightbox-src="./assets/screenshots/download-assist.webp"
+                  data-lightbox-alt="Emperor Mod Manager Downloads screen showing Downloading and installing, Recent downloads, the Download Assist panel, and the Queue panel."
+                  data-lightbox-caption="Downloads screen — monitor active and recent downloads on the left, with Download Assist and the collection queue on the right."
+                  aria-label="Inspect full-size screenshot: Downloads and Download Assist"
+                >
+                  <img
+                    src="./assets/screenshots/download-assist.webp"
+                    alt="Emperor Mod Manager Downloads screen showing Downloading and installing, Recent downloads, the Download Assist panel, and the Queue panel."
+                    width="2235"
+                    height="1292"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <span class="app-frame-zoom" aria-hidden="true">
+                    <i class="fa-solid fa-up-right-and-down-left-from-center"></i>
+                    Expand
+                  </span>
+                </button>
+                <figcaption class="app-caption">
+                  The <strong>Downloads</strong> page pairs active and recent installs with the built-in <strong>Download Assist</strong> panel and collection queue.
+                </figcaption>
+              </figure>
+
               <div class="callout callout-warn">
                 <strong>Session expired?</strong> If Nexus logs you out or you want to switch accounts, use
                 <strong>Settings &rarr; Clear Nexus website session</strong> and sign in again.
@@ -208,6 +284,33 @@
                 </li>
               </ul>
 
+              <figure class="app-figure">
+                <button
+                  type="button"
+                  class="app-frame-trigger"
+                  data-lightbox-src="./assets/screenshots/unified-catalog.webp"
+                  data-lightbox-alt="Emperor Mod Manager Browse Mods view with Mods and Collections toggle, search bar, sort and category filters, and mod cards."
+                  data-lightbox-caption="Browse Mods — switch between Mods and Collections at the top, or filter by sort order, category, game version, author, and tags."
+                  aria-label="Inspect full-size screenshot: Browse Mods and Collections"
+                >
+                  <img
+                    src="./assets/screenshots/unified-catalog.webp"
+                    alt="Emperor Mod Manager Browse Mods view with Mods and Collections toggle, search bar, sort and category filters, and mod cards."
+                    width="2235"
+                    height="1292"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <span class="app-frame-zoom" aria-hidden="true">
+                    <i class="fa-solid fa-up-right-and-down-left-from-center"></i>
+                    Expand
+                  </span>
+                </button>
+                <figcaption class="app-caption">
+                  Use the <strong>Mods / Collections</strong> toggle in <strong>Browse</strong> to find individual mods or full collections.
+                </figcaption>
+              </figure>
+
               <h3>Load Order &amp; Deploying</h3>
               <ol>
                 <li>Open a game’s <strong>Mods</strong> tab to toggle mods on or off and change their order.</li>
@@ -218,6 +321,33 @@
                   different drives.
                 </li>
               </ol>
+
+              <figure class="app-figure">
+                <button
+                  type="button"
+                  class="app-frame-trigger"
+                  data-lightbox-src="./assets/screenshots/mods-load-order.webp"
+                  data-lightbox-alt="Emperor Mod Manager Mods tab for Project Zomboid showing enabled mod toggles, priority arrows, Auto-Sort, missing requirement notice, and Launch modded button."
+                  data-lightbox-caption="Game Mods view — enable or disable mods, adjust load order, review missing requirements, save loadouts, and launch modded."
+                  aria-label="Inspect full-size screenshot: Load order and mod management"
+                >
+                  <img
+                    src="./assets/screenshots/mods-load-order.webp"
+                    alt="Emperor Mod Manager Mods tab for Project Zomboid showing enabled mod toggles, priority arrows, Auto-Sort, missing requirement notice, and Launch modded button."
+                    width="2235"
+                    height="1292"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <span class="app-frame-zoom" aria-hidden="true">
+                    <i class="fa-solid fa-up-right-and-down-left-from-center"></i>
+                    Expand
+                  </span>
+                </button>
+                <figcaption class="app-caption">
+                  Toggle mods, reorder priority, check missing requirements, and launch modded from a game’s <strong>Mods</strong> view.
+                </figcaption>
+              </figure>
 
               <h3>Shareable Mod Links</h3>
               <p>
@@ -277,6 +407,33 @@
                 grouped by game. Open one to check what’s inside, pick the target game, and click <strong>Sync</strong>
                 or <strong>Install</strong> to match their setup.
               </p>
+
+              <figure class="app-figure">
+                <button
+                  type="button"
+                  class="app-frame-trigger"
+                  data-lightbox-src="./assets/screenshots/friends-sync.webp"
+                  data-lightbox-alt="Emperor Mod Manager Friends page showing Share Friend Code and Add Friend buttons, the Friend Feed and Friends switcher, and a timeline of shared loadout updates."
+                  data-lightbox-caption="Friends page — use Share Friend Code or Add Friend in the top right, switch between Friend Feed and Friends, and track shared collection changes."
+                  aria-label="Inspect full-size screenshot: Friends page and Friend Feed"
+                >
+                  <img
+                    src="./assets/screenshots/friends-sync.webp"
+                    alt="Emperor Mod Manager Friends page showing Share Friend Code and Add Friend buttons, the Friend Feed and Friends switcher, and a timeline of shared loadout updates."
+                    width="2235"
+                    height="1292"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <span class="app-frame-zoom" aria-hidden="true">
+                    <i class="fa-solid fa-up-right-and-down-left-from-center"></i>
+                    Expand
+                  </span>
+                </button>
+                <figcaption class="app-caption">
+                  The <strong>Friends</strong> page combines <strong>Share Friend Code</strong>, <strong>Add Friend</strong>, and a live <strong>Friend Feed</strong> of shared collection changes.
+                </figcaption>
+              </figure>
             </section>
 
             <!-- 5. Data Paths -->
@@ -374,7 +531,7 @@
 
     <footer class="site-footer">
       <div class="footer-inner">
-        <span>Emperor Mod Manager &mdash; Licensed under AGPL-3.0-or-later</span>
+        <span>Emperor Mod Manager &middot; Licensed under AGPL-3.0-or-later</span>
         <div class="footer-links">
           <a href="./index.html">Home</a>
           <a href="./wiki.html">Wiki</a>

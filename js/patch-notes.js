@@ -190,10 +190,10 @@ function createTimelineItem(release, index) {
     const titleRow = document.createElement("div");
     titleRow.className = "timeline-title-row";
 
-    const h2 = document.createElement("h2");
-    h2.className = "timeline-version";
-    h2.textContent = release.tag;
-    titleRow.appendChild(h2);
+    const h3 = document.createElement("h3");
+    h3.className = "timeline-version";
+    h3.textContent = release.tag;
+    titleRow.appendChild(h3);
 
     if (isLatest) {
       const badge = document.createElement("span");
@@ -360,9 +360,17 @@ function openReleaseForHash(hash) {
   target.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
+let patchNotesObserver = null;
+let patchNotesAbort = null;
+
 function setupScrollSpy(tocEl) {
+  if (patchNotesObserver) {
+    patchNotesObserver.disconnect();
+    patchNotesObserver = null;
+  }
+
   const links = Array.from(tocEl.querySelectorAll("a[href^='#']"));
-  if (links.length === 0) return;
+  if (links.length === 0 || !("IntersectionObserver" in window)) return;
 
   const targets = links
     .map((link) => document.getElementById(link.getAttribute("href").slice(1)))
@@ -370,7 +378,7 @@ function setupScrollSpy(tocEl) {
 
   if (targets.length === 0) return;
 
-  const observer = new IntersectionObserver(
+  patchNotesObserver = new IntersectionObserver(
     (entries) => {
       const visible = entries
         .filter((e) => e.isIntersecting)
@@ -385,18 +393,24 @@ function setupScrollSpy(tocEl) {
   );
 
   for (const el of targets) {
-    observer.observe(el);
+    patchNotesObserver.observe(el);
   }
 }
 
-async function initPatchNotes() {
+export async function initPatchNotes() {
   const timelineEl = document.querySelector("[data-timeline]");
   const tocEl = document.querySelector("[data-version-toc]");
   const statusEl = document.querySelector("[data-changelog-status]");
   const searchInput = document.querySelector("[data-changelog-search]");
   const toggleBtn = document.querySelector("[data-toggle-all]");
 
-  if (!timelineEl || !tocEl) return;
+  if (!timelineEl || !tocEl || timelineEl.dataset.initialized === "1") return;
+  timelineEl.dataset.initialized = "1";
+
+  if (patchNotesAbort) {
+    patchNotesAbort.abort();
+  }
+  patchNotesAbort = new AbortController();
 
   try {
     const res = await fetch(MANIFEST_URL, { cache: "no-cache" });
@@ -491,7 +505,9 @@ async function initPatchNotes() {
     if (window.location.hash) {
       openReleaseForHash(window.location.hash);
     }
-    window.addEventListener("hashchange", () => openReleaseForHash(window.location.hash));
+    window.addEventListener("hashchange", () => openReleaseForHash(window.location.hash), {
+      signal: patchNotesAbort.signal,
+    });
   } catch (err) {
     console.error("Failed to load patch notes:", err);
     if (statusEl) statusEl.textContent = "Couldn't load patch notes automatically.";

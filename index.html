@@ -9,11 +9,18 @@
       content="Desktop mod manager for Linux and Windows. Browse and install mods from Nexus Mods, Thunderstore, and mod.io, manage load order, and share modlists with friends over P2P."
     />
     <link rel="icon" type="image/png" href="./assets/favicon.png" />
+    <link rel="preload" href="./assets/fonts/Canterbury.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Julius+Sans+One&family=Montserrat:ital,wght@0,400..700;1,400..700&display=swap"
       rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
     />
     <script>
       (() => {
@@ -30,7 +37,7 @@
     <header class="titlebar">
       <div class="titlebar-inner">
         <a class="brand" href="./index.html">
-          <img class="brand-logo" src="./assets/app-logo.png" alt="" width="32" height="32" />
+          <img class="brand-logo" src="./assets/app-logo.svg" alt="" width="32" height="32" />
           <span>Emperor Mod Manager</span>
         </a>
 
@@ -43,24 +50,38 @@
 
         <div class="titlebar-actions">
           <a
-            class="icon-btn"
+            class="icon-btn icon-only"
             href="https://github.com/Emperor-of-Modkind/emperor-mod-manager"
             target="_blank"
             rel="noopener noreferrer"
+            aria-label="GitHub repository"
+            title="GitHub repository"
           >
-            GitHub
+            <i class="fa-brands fa-github" aria-hidden="true"></i>
           </a>
-          <button type="button" class="icon-btn" data-theme-toggle aria-pressed="false" aria-label="Toggle theme">
-            Dark
+          <button
+            type="button"
+            class="theme-switch"
+            data-theme-toggle
+            aria-pressed="false"
+            aria-label="Switch to dark theme"
+          >
+            <span class="theme-switch-thumb" aria-hidden="true"></span>
+            <span class="theme-switch-icon is-light" aria-hidden="true">
+              <i class="fa-regular fa-sun"></i>
+            </span>
+            <span class="theme-switch-icon is-dark" aria-hidden="true">
+              <i class="fa-regular fa-moon"></i>
+            </span>
           </button>
           <button
             type="button"
-            class="icon-btn menu-toggle"
+            class="icon-btn icon-only menu-toggle"
             data-menu-toggle
             aria-expanded="false"
             aria-label="Toggle navigation menu"
           >
-            Menu
+            <i class="fa-solid fa-bars" aria-hidden="true"></i>
           </button>
         </div>
       </div>
@@ -68,135 +89,316 @@
 
     <main>
       <div class="container">
-        <section class="sheet hero" aria-labelledby="hero-heading">
-          <div>
-            <span class="eyebrow">Linux &amp; Windows &bull; Open Source (AGPL-3.0)</span>
-            <h1 id="hero-heading">One mod manager for Nexus, Thunderstore, and mod.io</h1>
-            <p class="hero-lead">
-              Install and manage mods on Linux and Windows without juggling separate apps. Set your load order, import
-              collections or modpacks, and sync modlists directly with friends over P2P.
-            </p>
-            <div class="hero-actions">
-              <a class="btn btn-primary" href="./downloads.html">Download Latest</a>
-              <a class="btn btn-secondary" href="./wiki.html">Read the Wiki</a>
-            </div>
-            <div class="hero-meta">
-              <span class="pill">Steam &bull; Heroic &bull; Lutris &bull; Bottles &bull; Epic</span>
-              <span class="pill">nxm:// &amp; emperor:// links</span>
-              <span class="pill">P2P Friend Sync</span>
-            </div>
+        <section class="editorial-hero" aria-labelledby="hero-heading">
+          <p class="eyebrow">Linux &amp; Windows · AGPL-3.0</p>
+          <h1 id="hero-heading">One mod manager for Nexus, Thunderstore, and mod.io.</h1>
+          <p class="hero-lead">
+            Manage mods on Linux and Windows from one app. Reorder your load list, grab full collections or modpacks,
+            and sync setups directly with friends over P2P.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-lg" href="./downloads.html">
+              <i class="fa-solid fa-download" aria-hidden="true"></i>
+              Download Latest
+            </a>
+            <a class="text-link" href="./wiki.html">
+              Read the Wiki <span aria-hidden="true">&rarr;</span>
+            </a>
           </div>
 
-          <aside class="hero-card" aria-label="Supported mod catalogs">
-            <div class="hero-card-head">
-              <img class="hero-card-logo" src="./assets/app-logo.png" alt="Emperor Mod Manager emblem" width="52" height="52" />
+          <ul class="source-grid" aria-label="Supported mod catalogs">
+            <li class="source-item">
+              <span class="source-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M17.376 0c-.993 0-2.18.686-2.907 1.182-1.676-.36-4.036-.545-6.787.635-1.365-.513-2.425-.562-3.32-.488a2.16 2.16 0 0 0-1.27.429c-.33.22-2.788 2.69-3.069 4.652C-.15 7.508.68 8.932 1.218 9.718c-.44 1.76-.2 4.572.517 6.188-.353 1.041-.713 2.089-.664 3.205.01.584.061 1.188.398 1.684C1.72 21.19 4.528 24 6.545 24c.957 0 1.93-.428 3.07-1.24 2.16.383 4.402.348 6.448-.532 2.573 1.001 4.224.625 4.84.162.587-.457 2.826-2.915 3.07-4.622.1-.672-.023-1.638-1.226-3.397a10.983 10.983 0 0 0-.501-6.455c.396-1.069.673-2.188.59-3.337-.015-.68-.221-1.167-.487-1.507-.209-.335-2.415-2.39-4.028-2.91A3.105 3.105 0 0 0 17.376 0m-.03 2.082c.65.015 2.155 1.093 3.01 1.906l.355.34c-.959-.163-2.125.428-3.26 1.55a10.28 10.28 0 0 0-1.358 1.595c-.28.384-.517.768-.753 1.285l1.18.635-3.895 1.477-1.122-4.18 1.033.547c1.358-3.102 2.524-3.973 3.232-4.416h.015a5.12 5.12 0 0 1 1.49-.724zM12 3.065a8.932 8.932 0 0 1 2.22.279 7.67 7.67 0 0 0-.42.488 8.403 8.403 0 0 0-1.8-.196 8.336 8.336 0 0 0-5.897 2.432 7.86 7.86 0 0 1-.37-.433A8.905 8.905 0 0 1 12 3.065m-7.076.305c.71-.002 1.309.127 2.2.466a9.526 9.526 0 0 0-1.713 1.337c-.327-.542-.624-1.156-.488-1.803m-.606.042c-.162.96.428 2.126 1.55 3.264.457.487 1.003.945 1.594 1.358.383.281.767.517 1.283.754l.62-1.182 1.49 3.914-4.176 1.122.546-1.033c-3.099-1.36-3.969-2.526-4.412-3.235v-.015a5.144 5.144 0 0 1-.723-1.491l-.015-.074c.015-.65 1.092-2.156 1.904-3.013Zm16.035 1.483a1.259 1.259 0 0 1 .26.015l.14.023a5.05 5.05 0 0 1-.13 1.137v.015c-.1.383-.228.765-.377 1.148a9.526 9.526 0 0 0-1.346-1.776c.547-.357 1.051-.546 1.453-.562M18.43 5.8a8.903 8.903 0 0 1 2.506 6.2 8.937 8.937 0 0 1-.27 2.183 7.658 7.658 0 0 0-.488-.425A8.407 8.407 0 0 0 20.364 12 8.334 8.334 0 0 0 18 6.173a7.904 7.904 0 0 1 .429-.373M3.315 9.905c.157.148.319.29.488.425A8.417 8.417 0 0 0 3.636 12c0 2.248.887 4.286 2.327 5.788a8.11 8.11 0 0 1-.426.376A8.902 8.902 0 0 1 3.065 12a8.937 8.937 0 0 1 .25-2.095m13.988 1.541-.546 1.034c3.098 1.359 3.969 2.526 4.412 3.235v.014c.34.488.575.99.723 1.492l.014.074c-.014.65-1.092 2.156-1.903 3.013l-.34.354c.163-.96-.427-2.127-1.549-3.264a10.298 10.298 0 0 0-1.594-1.359 7.008 7.008 0 0 0-1.283-.753l-.605 1.152-1.505-3.87zm-6.006 1.684 1.121 4.18-1.033-.547c-1.357 3.102-2.523 3.973-3.231 4.416h-.015c-.487.34-.989.576-1.49.724l-.074.015c-.65-.015-2.154-1.093-3.01-1.906l-.354-.34c.959.163 2.124-.428 3.26-1.55.488-.458.945-1.004 1.358-1.595.28-.384.517-.768.753-1.285l-1.166-.635ZM3.72 16.663A9.526 9.526 0 0 0 5.086 18.5c-.697.47-1.33.665-1.777.59l-.138-.024c0-.367.038-.748.128-1.137v-.015c.11-.417.254-.835.42-1.252m14.131 1.314c.129.14.253.283.372.43A8.904 8.904 0 0 1 12 20.936a8.932 8.932 0 0 1-2.282-.296 7.757 7.757 0 0 0 .417-.487 8.335 8.335 0 0 0 7.716-2.175m.696.889c.43.666.607 1.267.534 1.698l-.023.138a5.034 5.034 0 0 1-1.136-.128h-.014a10.718 10.718 0 0 1-1.114-.366 9.526 9.526 0 0 0 1.753-1.342"/>
+                </svg>
+              </span>
               <div>
-                <h2>Supported Sources</h2>
-                <p>Search everything together or filter by site</p>
-              </div>
-            </div>
-            <ul class="source-list">
-              <li>
                 <strong>Nexus Mods</strong>
-                <span>Premium API &amp; free Download Assist</span>
-              </li>
-              <li>
+                <span>API downloads on Premium, Download Assist on free accounts</span>
+              </div>
+            </li>
+            <li class="source-item">
+              <span class="source-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path d="m.322 13.174 4.706 8.192L7.2 16.855 4.824 12.72a1.416 1.416 0 0 1 0-1.444l2.965-5.16c.265-.46.718-.723 1.245-.723h1.595l-3.086 6.953h3.812L6.171 22.403 16.583 9.914h-3.201l2.184-4.52h6.052L24 1.25H7.175c-.86 0-1.598.428-2.028 1.174l-4.825 8.4a2.306 2.306 0 0 0 0 2.35m7.213 9.576h9.29a2.29 2.29 0 0 0 2.03-1.176l4.825-8.4a2.317 2.317 0 0 0 0-2.35l-1.93-3.36h-4.763l2.19 3.813c.262.46.262.987 0 1.444l-2.964 5.162a1.41 1.41 0 0 1-1.248.723h-2.154l-1.497-.017z"/>
+                </svg>
+              </span>
+              <div>
                 <strong>Thunderstore</strong>
-                <span>Modpacks, r2modman/Gale codes &amp; dependencies</span>
-              </li>
-              <li>
+                <span>Modpacks, r2modman/Gale codes, and pinned dependencies</span>
+              </div>
+            </li>
+            <li class="source-item">
+              <span class="source-icon" aria-hidden="true">
+                <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M88.4,51c0-2.2.4-4.3,1.1-6.3-3.4,1-6.9,1.5-10.5,1.5s-6.6-.4-9.7-1.3c-.3,1.9-.4,3.8-.4,5.7,0,3.3.4,6.4,1.2,9.4-8.7,1.3-16.5,5.5-22.2,11.7-3.4-3.6-7.6-6.5-12.2-8.5-2.3,6.9-6.5,12.8-12,17.3,8,1.8,14,9,14,17.7h0c0,0,0,0,0,0,3.9,1,7.9,1.5,12.1,1.5s5.8-.3,8.6-.8c0,0,0,0,.1,0,.4-9.6,8.3-17.3,18.1-17.3s6.5.9,9.3,2.5c.4-.4.7-.8,1.1-1.2,4.3-4.8,7.6-10.5,9.8-16.8,0,0,0,0,0,0-5-3.2-8.3-8.8-8.3-15.2Z"/>
+                  <path d="M29.5,61.3c1.5-4,2.3-8.4,2.3-12.9s-.4-6-1.1-8.9c8-1.5,15.2-5.6,20.6-11.3,5.1,5.4,11.7,9.3,19.3,11,.1,0,.3,0,.4,0,2.6.6,5.3.9,8,.9,6.4,0,12.4-1.6,17.7-4.4.2-.1.4-.2.6-.4-1.9-6.3-5.1-12.1-9.2-17.1-.8.4-1.6.7-2.4,1-1.8.6-3.8,1-5.8,1-10,0-18.1-8.1-18.1-18.1s0-.3,0-.4c0,0,0,0,0,0-3.8-.9-7.8-1.4-11.9-1.4s-5.8.3-8.6.8c0,0,0,0,0,0-.4,9.6-8.4,17.3-18.1,17.3s-6.6-.9-9.3-2.6c0,0,0,0,0,0-4.8,5.1-8.5,11.2-10.9,17.9,0,0,0,0,0,0,5,3.2,8.3,8.8,8.3,15.2s-3.5,12.4-8.8,15.6h0c0,0,0,.1,0,.1,2,6.3,5.2,12.1,9.3,17.1,8.3-4.4,14.8-11.7,18-20.6,0,0,0,0,0,0Z"/>
+                </svg>
+              </span>
+              <div>
                 <strong>mod.io</strong>
-                <span>Browse, download &amp; soft dependency sync</span>
-              </li>
-              <li>
+                <span>Browse catalogs, download mods, and sync soft dependencies</span>
+              </div>
+            </li>
+            <li class="source-item">
+              <span class="source-icon" aria-hidden="true">
+                <i class="fa-solid fa-user-group"></i>
+              </span>
+              <div>
                 <strong>P2P Friends</strong>
-                <span>Share and sync modlists directly</span>
-              </li>
-            </ul>
-          </aside>
+                <span>Share collections directly with your co-op group</span>
+              </div>
+            </li>
+          </ul>
+
+          <figure class="app-figure hero-showcase">
+            <button
+              type="button"
+              class="app-frame-trigger"
+              data-lightbox-src="./assets/screenshots/hero-overview.webp"
+              data-lightbox-alt="Emperor Mod Manager Library view showing managed and unmanaged games across Steam and Heroic launchers alongside the left navigation sidebar."
+              data-lightbox-caption="Library view — auto-detected games across Steam, Heroic, and other launchers with managed status and P2P readiness in the sidebar."
+              aria-label="Inspect full-size screenshot: Library view"
+            >
+              <img
+                src="./assets/screenshots/hero-overview.webp"
+                alt="Emperor Mod Manager Library view showing managed and unmanaged games across Steam and Heroic launchers alongside the left navigation sidebar."
+                width="2497"
+                height="1341"
+                fetchpriority="high"
+                decoding="async"
+              />
+              <span class="app-frame-zoom" aria-hidden="true">
+                <i class="fa-solid fa-up-right-and-down-left-from-center"></i>
+                Expand
+              </span>
+            </button>
+            <figcaption class="app-caption">
+              Your game library in one place &mdash; managed games, launcher libraries, downloads, and P2P status in a single desktop app.
+            </figcaption>
+          </figure>
         </section>
 
-        <section class="section" aria-labelledby="features-heading">
-          <div class="section-head">
-            <div>
-              <h2 id="features-heading">What it does</h2>
+        <section class="section" aria-labelledby="spotlight-heading">
+          <div class="sheet spotlight-band">
+            <div class="spotlight-copy">
+              <p class="eyebrow">Catalog &amp; modpacks</p>
+              <h2 id="spotlight-heading">Search every catalog together, or install a whole modlist at once.</h2>
               <p>
-                Supports Unity/BepInEx, Unreal, RE Engine, FromSoftware, Creation Engine, and id Tech games, keeping
-                staged mods separate from your game folder.
+                Filter by a single site when you know where a mod lives, or search Nexus Mods, Thunderstore, and mod.io
+                in one combined list.
               </p>
+              <p>
+                Need a full setup? Grab Nexus Collections, Thunderstore Modpacks, or paste an r2modman/Gale profile
+                code. Dependencies resolve and pin their versions automatically.
+              </p>
+              <a class="text-link" href="./wiki.html#collections">
+                How collections and modpacks work <span aria-hidden="true">&rarr;</span>
+              </a>
             </div>
-            <a class="btn btn-secondary" href="./wiki.html">Open the Wiki</a>
-          </div>
 
-          <div class="card-grid">
-            <article class="card">
-              <span class="card-kicker">Browse</span>
-              <h3>Every source in one list</h3>
-              <p>
-                Search Nexus Mods, Thunderstore, and mod.io together, or filter down to a single site when you know
-                where a mod lives.
-              </p>
-            </article>
+            <dl class="spec-ledger" aria-label="Technical compatibility">
+              <div class="spec-row">
+                <dt>Engines</dt>
+                <dd>Unity / BepInEx, Unreal, RE Engine, FromSoftware, Creation Engine, id Tech</dd>
+              </div>
+              <div class="spec-row">
+                <dt>Launchers</dt>
+                <dd>Steam, Heroic, Lutris, Bottles, Epic Games Launcher</dd>
+              </div>
+              <div class="spec-row">
+                <dt>Protocols</dt>
+                <dd><code>nxm://</code> and <code>emperor://</code> deep links</dd>
+              </div>
+              <div class="spec-row">
+                <dt>Isolation</dt>
+                <dd>Staged mods stay outside your game folder</dd>
+              </div>
+            </dl>
 
-            <article class="card">
-              <span class="card-kicker">Collections &amp; Modpacks</span>
-              <h3>Install whole modlists at once</h3>
-              <p>
-                Grab Nexus Collections, Thunderstore Modpacks, or paste an r2modman/Gale profile code. Dependencies are
-                resolved and version-pinned automatically.
-              </p>
-            </article>
-
-            <article class="card">
-              <span class="card-kicker">Deployment</span>
-              <h3>Load order &amp; hardlinks</h3>
-              <p>
-                Drag and drop to set load priority. Deployment uses hardlinks when your staging folder and game are on
-                the same drive, and falls back to copying across drives.
-              </p>
-            </article>
-
-            <article class="card">
-              <span class="card-kicker">Free &amp; Premium Nexus</span>
-              <h3>Built-in Download Assist</h3>
-              <p>
-                Premium accounts get one-click API downloads. On a free account, use the built-in Download Assist (with
-                optional autoclick), <code>nxm://</code> links, or local archive imports.
-              </p>
-            </article>
-
-            <article class="card">
-              <span class="card-kicker">Friends &amp; P2P</span>
-              <h3>Sync modlists for co-op</h3>
-              <p>
-                Add friends with a P2P join code, pick who can see each collection (All friends, Specific friends, or
-                Private), and sync the same modlist before you play.
-              </p>
-            </article>
-
-            <article class="card">
-              <span class="card-kicker">Deep Links</span>
-              <h3>Browser &amp; direct mod links</h3>
-              <p>
-                “Download with manager” (<code>nxm://</code>) links open straight in Emperor. You can also copy an
-                <code>emperor://mod/...</code> URL to send someone directly to a specific mod.
-              </p>
-            </article>
+            <figure class="app-figure spotlight-media">
+              <button
+                type="button"
+                class="app-frame-trigger"
+                data-lightbox-src="./assets/screenshots/unified-catalog.webp"
+                data-lightbox-alt="Emperor Mod Manager Browse Mods screen showing search, sort, category, game version, author, and tag filters over a grid of mods with endorsement counts and installed checkmarks."
+                data-lightbox-caption="Browse Mods — search mods or creators, switch between Mods and Collections, and filter by category, game version, or tags."
+                aria-label="Inspect full-size screenshot: Browse Mods catalog"
+              >
+                <img
+                  src="./assets/screenshots/unified-catalog.webp"
+                  alt="Emperor Mod Manager Browse Mods screen showing search, sort, category, game version, author, and tag filters over a grid of mods with endorsement counts and installed checkmarks."
+                  width="2235"
+                  height="1292"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span class="app-frame-zoom" aria-hidden="true">
+                  <i class="fa-solid fa-up-right-and-down-left-from-center"></i>
+                  Expand
+                </span>
+              </button>
+              <figcaption class="app-caption">
+                Browse mods and collections with instant filtering by category, game version, author, and tags.
+              </figcaption>
+            </figure>
           </div>
         </section>
 
-        <section class="section">
-          <div class="sheet cta-sheet">
-            <div class="cta-copy">
-              <h2>Get Emperor Mod Manager</h2>
-              <p>
-                Grab the latest build for Windows or Linux, and check the Wiki if you need help setting up API keys or
-                game folders.
-              </p>
-            </div>
-            <div class="cta-actions">
-              <a class="btn btn-primary" href="./downloads.html">Downloads</a>
-              <a class="btn btn-secondary" href="./wiki.html#setup">Setup Guide</a>
+        <section class="section capabilities-split" aria-labelledby="features-heading">
+          <div class="capabilities-intro">
+            <p class="eyebrow">Core workflow</p>
+            <h2 id="features-heading">Built for how you mod</h2>
+            <p>
+              Staged mods stay separate from your game files, and collections sync straight to friends without a central
+              account server.
+            </p>
+            <a class="text-link" href="./wiki.html">
+              Explore the Wiki <span aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+
+          <ol class="sheet capability-index">
+            <li class="capability-item">
+              <span class="capability-num" aria-hidden="true">01</span>
+              <div class="capability-body">
+                <h3>Load order and hardlinks</h3>
+                <p>
+                  Drag and drop mods to set load priority. Deployment uses hardlinks when your staging folder and game
+                  share a drive, and falls back to copying across drives.
+                </p>
+                <figure class="app-figure">
+                  <button
+                    type="button"
+                    class="app-frame-trigger"
+                    data-lightbox-src="./assets/screenshots/mods-load-order.webp"
+                    data-lightbox-alt="Emperor Mod Manager game Mods view for Project Zomboid showing 33 enabled mods with reorder arrows, missing requirement alert, Auto-Sort, Save loadout, and Launch modded controls."
+                    data-lightbox-caption="Game Mods tab — toggle mods, reorder priority, review missing requirements, and launch modded."
+                    aria-label="Inspect full-size screenshot: Load order and mod management"
+                  >
+                    <img
+                      src="./assets/screenshots/mods-load-order.webp"
+                      alt="Emperor Mod Manager game Mods view for Project Zomboid showing 33 enabled mods with reorder arrows, missing requirement alert, Auto-Sort, Save loadout, and Launch modded controls."
+                      width="2235"
+                      height="1292"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <span class="app-frame-zoom" aria-hidden="true">
+                      <i class="fa-solid fa-up-right-and-down-left-from-center"></i>
+                      Expand
+                    </span>
+                  </button>
+                </figure>
+              </div>
+            </li>
+
+            <li class="capability-item">
+              <span class="capability-num" aria-hidden="true">02</span>
+              <div class="capability-body">
+                <h3>Nexus Download Assist</h3>
+                <p>
+                  Premium accounts get one-click API downloads. Free accounts can use the built-in Download Assist (with
+                  optional autoclick), <code>nxm://</code> links, or local archive imports.
+                </p>
+                <figure class="app-figure">
+                  <button
+                    type="button"
+                    class="app-frame-trigger"
+                    data-lightbox-src="./assets/screenshots/download-assist.webp"
+                    data-lightbox-alt="Emperor Mod Manager Downloads view showing active and recent downloads alongside the built-in Download Assist panel and collection queue."
+                    data-lightbox-caption="Downloads & Download Assist — track recent installs and step through Nexus downloads with the built-in assist panel and queue."
+                    aria-label="Inspect full-size screenshot: Nexus Download Assist"
+                  >
+                    <img
+                      src="./assets/screenshots/download-assist.webp"
+                      alt="Emperor Mod Manager Downloads view showing active and recent downloads alongside the built-in Download Assist panel and collection queue."
+                      width="2235"
+                      height="1292"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <span class="app-frame-zoom" aria-hidden="true">
+                      <i class="fa-solid fa-up-right-and-down-left-from-center"></i>
+                      Expand
+                    </span>
+                  </button>
+                </figure>
+              </div>
+            </li>
+
+            <li class="capability-item">
+              <span class="capability-num" aria-hidden="true">03</span>
+              <div class="capability-body">
+                <h3>P2P friend sync</h3>
+                <p>
+                  Add friends with a P2P join code, choose who sees each collection (All friends, Specific friends, or
+                  Private), and sync the same modlist before you play.
+                </p>
+                <figure class="app-figure">
+                  <button
+                    type="button"
+                    class="app-frame-trigger"
+                    data-lightbox-src="./assets/screenshots/friends-sync.webp"
+                    data-lightbox-alt="Emperor Mod Manager Friends page showing Share Friend Code and Add Friend buttons alongside the Friend Feed timeline of shared collection and loadout updates."
+                    data-lightbox-caption="Friends & Friend Feed — share your P2P friend code, add friends, and track collection updates across your co-op group."
+                    aria-label="Inspect full-size screenshot: P2P Friends and Friend Feed"
+                  >
+                    <img
+                      src="./assets/screenshots/friends-sync.webp"
+                      alt="Emperor Mod Manager Friends page showing Share Friend Code and Add Friend buttons alongside the Friend Feed timeline of shared collection and loadout updates."
+                      width="2235"
+                      height="1292"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <span class="app-frame-zoom" aria-hidden="true">
+                      <i class="fa-solid fa-up-right-and-down-left-from-center"></i>
+                      Expand
+                    </span>
+                  </button>
+                </figure>
+              </div>
+            </li>
+
+            <li class="capability-item">
+              <span class="capability-num" aria-hidden="true">04</span>
+              <div class="capability-body">
+                <h3>Direct mod links</h3>
+                <p>
+                  Click &ldquo;Download with manager&rdquo; (<code>nxm://</code>) in your browser to open mods straight
+                  in Emperor. You can also copy an <code>emperor://mod/...</code> URL to send someone to a specific
+                  mod.
+                </p>
+              </div>
+            </li>
+          </ol>
+        </section>
+
+        <section class="section closing-band" aria-labelledby="closing-heading">
+          <div class="closing-copy">
+            <h2 id="closing-heading">Get Emperor Mod Manager</h2>
+            <p>
+              Download the latest build for Windows or Linux. Check the wiki if you need help with API keys or game
+              folders.
+            </p>
+          </div>
+          <div class="closing-actions">
+            <a class="btn btn-primary btn-lg" href="./downloads.html">
+              <i class="fa-solid fa-download" aria-hidden="true"></i>
+              Download Latest
+            </a>
+            <div class="closing-links">
+              <a href="./wiki.html#setup">Setup Guide</a>
+              <a href="./patch-notes.html">Patch Notes</a>
+              <a
+                href="https://github.com/Emperor-of-Modkind/emperor-mod-manager"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                GitHub Source
+              </a>
             </div>
           </div>
         </section>
@@ -205,7 +407,7 @@
 
     <footer class="site-footer">
       <div class="footer-inner">
-        <span>Emperor Mod Manager &mdash; Licensed under AGPL-3.0-or-later</span>
+        <span>Emperor Mod Manager &middot; Licensed under AGPL-3.0-or-later</span>
         <div class="footer-links">
           <a href="./index.html">Home</a>
           <a href="./wiki.html">Wiki</a>

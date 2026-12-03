@@ -1,6 +1,17 @@
 // Wiki page interactivity: active TOC highlighting on scroll and quick section filter.
 
-function initWiki() {
+let wikiObserver = null;
+
+export function initWiki() {
+  const layout = document.querySelector(".wiki-layout");
+  if (!layout || layout.dataset.initialized === "1") return;
+  layout.dataset.initialized = "1";
+
+  if (wikiObserver) {
+    wikiObserver.disconnect();
+    wikiObserver = null;
+  }
+
   const tocLinks = Array.from(document.querySelectorAll(".wiki-toc a"));
   const sections = Array.from(document.querySelectorAll(".wiki-section[id]"));
   const searchInput = document.querySelector("[data-wiki-search]");
@@ -9,7 +20,7 @@ function initWiki() {
   if (sections.length > 0 && tocLinks.length > 0 && "IntersectionObserver" in window) {
     const linkById = new Map(tocLinks.map((a) => [a.getAttribute("href")?.slice(1), a]));
 
-    const observer = new IntersectionObserver(
+    wikiObserver = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
           if (entry.isIntersecting) {
@@ -22,7 +33,7 @@ function initWiki() {
       { rootMargin: "-20% 0px -65% 0px", threshold: 0 }
     );
 
-    sections.forEach((section) => observer.observe(section));
+    sections.forEach((section) => wikiObserver.observe(section));
   }
 
   if (searchInput) {
